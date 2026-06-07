@@ -1,0 +1,36 @@
+<header class="header">
+  <div class="header-container">
+    <!-- Left Side - Menu Icon (Large Screens) -->
+    <div class="header-left">
+      <button class="menu-toggle" (click)="onMenuClick()" title="Toggle Menu">
+        <fa-icon [icon]="faBars" class="menu-icon"></fa-icon>
+      </button>
+    </div>
+
+    <!-- Center - Logo/Brand -->
+    <div class="header-brand">
+      <img src="dnrlogo.png" alt="DNRA Logo" class="logo-image" />
+      <img src="dnrtext.png" alt="DNRA Text Logo" class="logo-text" />
+    </div>
+
+    <!-- Right Side - Desktop Menu and Menu Icon (Small Screens) -->
+    <div class="header-right">
+      <nav class="desktop-menu">
+        <ul class="menu-list">
+          <li><a routerLink="/">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button
+        class="menu-toggle menu-toggle-mobile"
+        (click)="onMenuClick()"
+        title="Toggle Menu"
+      >
+        <fa-icon [icon]="faBars" class="menu-icon"></fa-icon>
+      </button>
+    </div>
+  </div>
+</header>

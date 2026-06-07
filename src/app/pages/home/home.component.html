@@ -1,0 +1,137 @@
+<section class="hero-section">
+  <div class="hero-carousel">
+    <div
+      class="hero-slide"
+      *ngFor="let slide of heroSlides; let i = index"
+      [class.active]="currentSlideIndex === i"
+      [style.backgroundImage]="'url(' + slide.image + ')'"
+    >
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-heading">{{ slide.heading }}</h1>
+        <p class="hero-subheading">{{ slide.subheading }}</p>
+        <a [href]="slide.buttonLink" class="hero-button">{{
+          slide.buttonText
+        }}</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Dots -->
+  <div class="hero-dots">
+    <button
+      *ngFor="let slide of heroSlides; let i = index"
+      class="dot"
+      [class.active]="currentSlideIndex === i"
+      (click)="goToSlide(i)"
+      [attr.aria-label]="'Go to slide ' + (i + 1)"
+    ></button>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section">
+  <div class="about-container">
+    <div class="about-image">
+      <img src="farmer-logo.png" alt="Farmer Logo" class="about-img" />
+    </div>
+    <div>
+      <h2 class="about-title">Why should farmers trust us?</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <h3 class="about-heading">Trusted Partner in Crop Protection</h3>
+          <p class="about-description">
+            <span style="font-weight: bold; font-size: 18px; color: chocolate"
+              >DNR Agritech Pvt. Ltd.</span
+            >
+            is committed to delivering high-quality crop protection solutions
+            that help farmers safeguard their crops from pests and diseases
+            while improving productivity and profitability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="our-products">
+  <div class="products-container">
+    <h2 class="our-products-heading">Our Products</h2>
+    <div class="product-cards">
+      <div class="product-card">
+        <h2 class="micro-nutrients-heading">Micro Nutrients</h2>
+        <img
+          src="deficiency-chart.png"
+          alt="Deficiency Chart"
+          class="deficiency-chart"
+        />
+        <button routerLink="/micronutrients">view all</button>
+      </div>
+      <div class="product-card">
+        <h2 class="bio-organic-heading">Bio & Organic Fertilizers</h2>
+        <img
+          src="deficiency-chart.png"
+          alt="Deficiency Chart"
+          class="deficiency-chart"
+        />
+        <button>view all</button>
+      </div>
+      <div class="product-card">
+        <h2 class="bio-stimulants-heading">Bio Stimulants</h2>
+        <img
+          src="deficiency-chart.png"
+          alt="Deficiency Chart"
+          class="deficiency-chart"
+        />
+        <button>view all</button>
+      </div>
+      <div class="product-card">
+        <h2 class="pesticides-heading">Pesticides</h2>
+        <img
+          src="deficiency-chart.png"
+          alt="Deficiency Chart"
+          class="deficiency-chart"
+        />
+        <button>view all</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Micronutrients Carousel Section -->
+<section class="micronutrients-carousel-section">
+  <div class="carousel-container">
+    <h2 class="carousel-heading">Micro Nutrients Products</h2>
+    <div class="products-scroll" #productsScrollContainer>
+      <div class="product-card-carousel" *ngFor="let product of micronutrients">
+        <div class="product-image-wrapper">
+          <img
+            [src]="product.image"
+            [alt]="product.name"
+            class="product-image"
+          />
+        </div>
+        <h3 class="product-name">{{ product.name }}</h3>
+        <button class="product-button">View Details</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Our Features</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <h3>Innovative Solutions</h3>
+      <p>Cutting-edge technology for modern agriculture</p>
+    </div>
+    <div class="feature-card">
+      <h3>Easy to Use</h3>
+      <p>User-friendly interface designed for everyone</p>
+    </div>
+    <div class="feature-card">
+      <h3>24/7 Support</h3>
+      <p>Dedicated support team always ready to help</p>
+    </div>
+  </div>
+</section>

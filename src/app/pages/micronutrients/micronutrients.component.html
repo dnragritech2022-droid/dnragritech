@@ -1,0 +1,24 @@
+<section class="products-detail-section">
+  <div class="products-detail-container">
+    <!-- Header -->
+    <div class="products-header">
+      <h1 class="products-title">{{ pageTitle }}</h1>
+      <p class="products-description">{{ pageDescription }}</p>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid">
+      <div class="product-item" *ngFor="let product of products">
+        <div class="product-image-wrapper">
+          <img
+            [src]="product.image"
+            [alt]="product.name"
+            class="product-image"
+          />
+        </div>
+        <h3 class="product-name">{{ product.name }}</h3>
+        <button class="product-btn">View Details</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+<div
+  class="sidebar-overlay"
+  [class.active]="isOpen"
+  (click)="onCloseClick()"
+></div>
+
+<aside class="sidebar" [class.open]="isOpen" (click)="onSidebarClick($event)">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <img src="dnrlogo.png" alt="DNRA Logo" class="sidebar-logo-image" />
+      <img src="dnrtext.png" alt="DNRA Text" class="sidebar-logo-text" />
+    </div>
+    <button class="close-btn" (click)="onCloseClick()" title="Close Menu">
+      <fa-icon [icon]="faTimes" class="close-icon"></fa-icon>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li class="nav-item" *ngFor="let item of menuItems">
+        <!-- Item with no children -->
+        <ng-container *ngIf="!hasChildren(item)">
+          <a [href]="item.href" class="nav-link" (click)="onMenuItemClick()">
+            <fa-icon [icon]="item.icon" class="nav-icon"></fa-icon>
+            <span class="nav-label">{{ item.label }}</span>
+          </a>
+        </ng-container>
+
+        <!-- Item with children (expandable) -->
+        <ng-container *ngIf="hasChildren(item)">
+          <button
+            class="nav-link nav-expandable"
+            [class.expanded]="item.expanded"
+            (click)="toggleSubmenu(item, $event)"
+          >
+            <fa-icon [icon]="item.icon" class="nav-icon"></fa-icon>
+            <span class="nav-label">{{ item.label }}</span>
+            <fa-icon
+              [icon]="item.expanded ? faChevronUp : faChevronDown"
+              class="chevron-icon"
+            ></fa-icon>
+          </button>
+
+          <!-- Submenu -->
+          <ul class="nav-submenu" *ngIf="item.expanded">
+            <li class="nav-item" *ngFor="let subItem of item.children">
+              <!-- Submenu item with no children -->
+              <ng-container *ngIf="!hasChildren(subItem)">
+                <a
+                  [href]="subItem.href"
+                  class="nav-link"
+                  (click)="onMenuItemClick()"
+                >
+                  <span class="nav-label">{{ subItem.label }}</span>
+                </a>
+              </ng-container>
+
+              <!-- Submenu item with children -->
+              <ng-container *ngIf="hasChildren(subItem)">
+                <button
+                  class="nav-link nav-expandable"
+                  [class.expanded]="subItem.expanded"
+                  (click)="toggleSubmenu(subItem, $event)"
+                >
+                  <span class="nav-label">{{ subItem.label }}</span>
+                  <fa-icon
+                    [icon]="subItem.expanded ? faChevronUp : faChevronDown"
+                    class="chevron-icon"
+                  ></fa-icon>
+                </button>
+
+                <!-- Sub-submenu -->
+                <ul class="nav-submenu" *ngIf="subItem.expanded">
+                  <li
+                    class="nav-item"
+                    *ngFor="let childItem of subItem.children"
+                  >
+                    <a
+                      [href]="childItem.href"
+                      class="nav-link"
+                      (click)="onMenuItemClick()"
+                    >
+                      <span class="nav-label">{{ childItem.label }}</span>
+                    </a>
+                  </li>
+                </ul>
+              </ng-container>
+            </li>
+          </ul>
+        </ng-container>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <p>© 2024 DNRA</p>
+  </div>
+</aside>

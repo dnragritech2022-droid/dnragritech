@@ -1,0 +1,171 @@
+.header {
+  background-color: white;
+  color: rgb(14 81 159);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  height: 100px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  padding-right: 20px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+
+  .logo-image {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+  }
+  .logo-text {
+    height: 90px;
+  }
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  color: rgb(14 81 159);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .menu-icon {
+    font-size: 24px;
+  }
+}
+
+.menu-toggle-mobile {
+  display: none;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  flex: 1;
+}
+
+.desktop-menu {
+  .menu-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+
+    li {
+      a {
+        color: rgb(14 81 159);;
+        text-decoration: none;
+        font-size: 21px;
+        font-weight: bold;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: #3498db;
+        }
+      }
+    }
+  }
+}
+
+.user-icon {
+  background: none;
+  border: none;
+  color: rgb(14 81 159);;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .user-avatar {
+    font-size: 24px;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .header-left .menu-toggle {
+    display: none;
+  }
+
+  .menu-toggle-mobile {
+    display: block;
+  }
+
+  .desktop-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0 15px;
+  }
+
+  .header-left .menu-toggle {
+    display: none;
+  }
+
+  .menu-toggle-mobile {
+    display: block;
+  }
+
+  .header-brand .logo {
+    font-size: 24px;
+  }
+
+  .header-right {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .header-container {
+    padding: 0 10px;
+  }
+
+  .header-left .menu-toggle {
+    display: none;
+  }
+
+  .menu-toggle-mobile {
+    display: block;
+  }
+
+  .header-brand .logo {
+    font-size: 20px;
+  }
+
+  .user-icon {
+    font-size: 20px;
+  }
+}
